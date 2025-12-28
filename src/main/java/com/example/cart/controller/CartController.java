@@ -17,7 +17,7 @@ public class CartController {
   }
 
   // Create or fetch active cart for a user
-  @PostMapping
+  @PostMapping("/addToCart")
   public ResponseEntity<CartResponse> createOrGet(@RequestParam String userId,
                                                   @RequestParam(required = false) String currency) {
     return ResponseEntity.ok(cartService.getOrCreateActiveCart(userId, currency));
@@ -25,6 +25,7 @@ public class CartController {
 
   @GetMapping("/{cartId}")
   public ResponseEntity<CartResponse> get(@PathVariable String cartId) {
+	  System.out.println("GET /api/carts/" + cartId);
     return ResponseEntity.ok(cartService.getByExternalId(cartId));
   }
 
